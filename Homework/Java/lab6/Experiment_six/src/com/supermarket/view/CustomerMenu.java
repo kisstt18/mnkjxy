@@ -9,26 +9,37 @@ public class CustomerMenu extends BaseMenu {
     }
 
     @Override
+    protected int itemCount() {
+        return 4;
+    }
+
+    @Override
     public void showMenu() {
         System.out.println("===== 顾客菜单 =====");
         System.out.println("  1. 删除单个商品");
         System.out.println("  2. 修改购买数量");
         System.out.println("  3. 确认清单进入结算");
         System.out.println("  0. 返回首页");
+    }
 
-        while (true) {
-            int choice = readInt(4);
-
-            if (choice == 1) {
+    @Override
+    protected boolean handleChoice(int choice) {
+        switch (choice) {
+            case 1:
                 System.out.println("进入删除单个商品功能...");
-            } else if (choice == 2) {
-                System.out.println("进入修改购买数量功能...");
-            } else if (choice == 3) {
-                System.out.println("进入结算功能...");
-            } else {
-                System.out.println("返回系统首页。");
                 break;
-            }
+            case 2:
+                System.out.println("进入修改购买数量功能...");
+                break;
+            case 3:
+                System.out.println("进入结算功能...");
+                break;
+            case 0:
+                System.out.println("返回系统首页。");
+                return true;
+            default:
+                System.out.println("选择无效，请重新输入！");
         }
+        return false;
     }
 }
